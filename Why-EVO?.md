@@ -3,3 +3,4 @@ The aim of EVO is to develop api/dashboard faster and more structured. So the EV
 * EVO is based on modular system which let developer to load only the tools that is needed.
 * EVO may compile on MACOS/Linux/Windows without any restriction
 * EVO may compile on arm and aarch processors along side X86
+* Based on MVC
