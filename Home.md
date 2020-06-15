@@ -1,6 +1,6 @@
 This wiki is primarily aimed at engineers building or making contributions to EVO.
 
-If you are new to MLCoin, then you will find more general information on the EVO project, including tutorials and samples.
+If you are new to EVO, then you will find more general information on the EVO project, including tutorials and samples.
 
 If you want to know what we're likely to do in the future, our roadmap may be of interest.
 
