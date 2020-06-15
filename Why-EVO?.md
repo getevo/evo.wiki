@@ -5,6 +5,8 @@ The aim of EVO is to develop api/dashboard faster and more structured. So the EV
 * EVO may compile on arm and aarch processors along side X86
 * Based on MVC
 
+
+```
           Response
     +-----------------------------------------------------------------------------+
     v                                                                             |
@@ -17,3 +19,5 @@ The aim of EVO is to develop api/dashboard faster and more structured. So the EV
                                      +----------+      +-----+------+
                                      | Database +----->+ GORM / RDM |
                                      +----------+      +------------+
+
+```
