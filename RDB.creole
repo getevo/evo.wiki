@@ -80,9 +80,20 @@ parser.Processor = func(params []string) []string {
 
 5- Create API:
 ```go
+//with parser
 evo.Get("/api/blog/:id", func(request *evo.Request) {
 	posts := []Blog{}
 	err := query.All(&posts, request)
+	if err != nil {
+		log.Error(err)
+	}
+	request.WriteResponse(data)
+})
+
+// without http parser
+evo.Get("/api/blog/:id", func(request *evo.Request) {
+	posts := []Blog{}
+	err := query.All(&posts, request.Param("id"))
 	if err != nil {
 		log.Error(err)
 	}
