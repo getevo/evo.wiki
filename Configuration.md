@@ -43,8 +43,8 @@ server:
   host: "0.0.0.0"               #Host
   port:  "80"                   #Port
   https: false                  #Use https?
-  cert:  cert.pem               #https cert
-  key:   key.pem                #https key
+  cert:  cert.pem               #ssl cert
+  key:   key.pem                #ssl key
   name:  "evo"                  #Server name exposed in header
   strict-routing: false         #Care about slashes at the end of urls?
   case-sensitive: false         #Care about uppercase/lowercase urls?
@@ -55,32 +55,32 @@ server:
 
 # Database credentials
 database:
-  enabled: true
-  type: "sqlite"
-  server: ""
-  database: "database.sqlite3"
-  user: "admin"
-  pass: "super-pedro-1980"
-  cache: true
-  cache-size: 1000
-  debug: false
-  ssl-mode: "disable"
-  max-open-connections: 100
-  max-idle-connections: 10
-  connection-max-lifetime: 1h
+  enabled: true                   #Use database?
+  type: "sqlite"                  #Kind of database: mssql,mysql,postgres,sqlite
+  server: ""                      #Server address
+  database: "database.sqlite3"    #Database name
+  user: "admin"                   #Database username
+  pass: "super-pedro-1980"        #Database password
+  cache: true                     #Cache results? 
+  cache-size: 1000                #Cache size
+  debug: false                    #Debug database?
+  ssl-mode: "disable"             #Database over ssl
+  max-open-connections: 100       #Max db concurrent connections
+  max-idle-connections: 10        #Max db idle connections
+  connection-max-lifetime: 1h     #Renew connection after duration
 
 #Log to file
 log:
-  writefile: true
-  size: 5
-  age: 7
-  level: debug
-  path: ./logs
+  writefile: true              #Write Log to file
+  size: 5                      #Log size in mb
+  age: 7                       #Log age in days
+  level: debug                 #Log level to write on file
+  path: ./logs                 #Log path
 
 #Tweaks
 tweaks:
-  ballast: true
-  ballast-size: 100mb
+  ballast: true                #Use ballast? https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap-26c2462549a2/
+  ballast-size: 100mb          #ballast 
   processors: 0
   prefork: false
 
