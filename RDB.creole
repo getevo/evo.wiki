@@ -140,7 +140,7 @@ blogs:
 }]
 ```
 
-*** Column and Field Names ***
+**Column and Field Names**
 
 RDB will match your SQL columns with corresponding fields. You can use a "db" tag to represent a specific column name.
 Example:
@@ -169,7 +169,7 @@ type Author struct {
 }
 ```
 
-*** Data Types and Relationships ***
+**Data Types and Relationships**
 
 Any primative types, time.Time, protobuf Timestamp, and sql.NullX can be loaded.
 These types are one-to-one mapped with your SQL columns
