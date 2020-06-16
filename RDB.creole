@@ -140,7 +140,7 @@ blogs:
 }]
 ```
 
-**Column and Field Names**
+*** Column and Field Names ***
 
 RDB will match your SQL columns with corresponding fields. You can use a "db" tag to represent a specific column name.
 Example:
