@@ -169,6 +169,37 @@ type Author struct {
 }
 ```
 
+### Data Types and Relationships
+
+Any primative types, time.Time, protobuf Timestamp, and sql.NullX can be loaded.
+These types are one-to-one mapped with your SQL columns
+
+To define more complex SQL relationships use slices and structs as in example below:
+
+```
+type Blog struct {
+	BlogId int  // Will map directly with "blog_id" column 
+
+	// If your SQL data can be "null", use pointers or sql.NullX
+	AuthorId  *int
+	CreatedOn *timestamp.Timestamp // protobuf timestamp
+	UpdatedOn *time.Time
+	SonsorId  sql.NullInt64
+
+	// To define has-one relationship, use nested structs 
+	// or pointer to a struct
+	Author *Author
+
+	// To define has-many relationship, use slices
+	// options include: *[]*Post, []*Post, *[]Post, []Post
+	Posts []*Post 
+
+	// If your has-many relationship corresponds to one column,
+	// you can use a slice of a settable type
+	TagIds     []int           `db:"tag_id"`
+	CommentIds []sql.NullInt64 `db:"comment_id"`
+}
+```
 
 **Important Note**
 
