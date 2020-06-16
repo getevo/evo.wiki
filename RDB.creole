@@ -1,0 +1,90 @@
+RDB or Readonly Database is a fast access, multi database access which let the developer to access multiple database connections at same time and query them to read data very fast then cast result to structured data.
+
+
+
+** Note: RDB is not an ORM. RDB is used for api systems to make reusable raw queries and bind http request to query and cast result to struct **
+
+Example:
+1- Create connection and add to rdp pool for later use:
+
+```go
+rdb.Register()
+err := rdb.CreateConnection("localhost", "mysql", "root:password@localhost/mydb?charset=utf8&parseTime=True")
+if err != nil {
+	log.Fatal(err)
+}
+```
+
+2- Access db object:
+
+```go
+var db = rdb.GetDBO("localhost")
+if db == nil {
+    log.Fatal("Null db")
+}
+```
+
+3- Define Reusable Query, http parser and struct:
+
+for query and structure refer to 
+[[jackskj/carta|https://github.com/jackskj/carta]]
+ and for data validation refer to [[go-playground/validator|https://github.com/go-playground/validator]]
+```go
+query := db.Query(`
+SELECT
+       id          as  blog_id,
+       title       as  blog_title,
+       P.id        as  posts_id,         
+       P.name      as  posts_name,
+       A.id        as  author_id,      
+       A.username  as  author_username
+FROM blog
+       left outer join author A    on  blog.author_id = A.id
+       left outer join post P      on  blog.id = P.blog_id
+WHERE blog.id_category = ?
+`)
+
+type Blog struct {
+        Id     int    `db:"blog_id"`
+        Title  string `db:"blog_title"`
+        Posts  []Post
+        Author Author
+}
+type Post struct {
+        Id   int    `db:"posts_id"`
+        Name string `db:"posts_name"`
+}
+type Author struct {
+        Id       int    `db:"author_id"`
+        Username string `db:"author_username"`
+}
+
+parser := &rdb.Parser{
+	Params: []rdb.Param{
+                // { parameter name , parameter source (URL,Get,Post,Header,Any) , validator based on https://github.com/go-playground/validator }
+		{"id", rdb.URL, "numeric"},
+	},
+}
+
+query.SetParser(parser)
+```
+
+4- Manipulating parsed params if needed:
+```go
+parser.Processor = func(params []string) []string {
+	params[0] = strconv.Itoa( lib.ParseSafeInt(params[0]) + 1 ) // add 1 to first arg
+	return params
+}
+```
+
+5- Create API:
+```go
+evo.Get("/api/blog/:id", func(request *evo.Request) {
+	posts := []Blog{}
+	err := query.All(&posts, request)
+	if err != nil {
+		log.Error(err)
+	}
+	request.WriteResponse(data)
+})
+```
