@@ -81,23 +81,23 @@ log:
 tweaks:
   ballast: true                #Use ballast? https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap-26c2462549a2/
   ballast-size: 100mb          #ballast 
-  processors: 0
-  prefork: false
+  processors: 0                #number of processors to occupy
+  prefork: false               #use prefork https://httpd.apache.org/docs/2.4/mod/prefork.html
 
 #Cross Origin Resource Sharing
 cors:
-  enabled: true
-  allowed-origins: ["*"]
-  allowed-methods: ["GET","POST","HEAD","OPTION","PUT","PATCH","DELETE"]
-  allowed-credentials: true
-  allowed-headers: ["*"]
-  max-age: 0
+  enabled: true                                                              #enable cors?
+  allowed-origins: ["*"]                                                     #cors trusted origins
+  allowed-methods: ["GET","POST","HEAD","OPTION","PUT","PATCH","DELETE"]     #cors enabled methods
+  allowed-credentials: true                                                  #cors enable credentials?
+  allowed-headers: ["*"]                                                     #cors enabled headers
+  max-age: 0                                                                 #max preflight age
 
 #Rate Limiter
 ratelimit:
-  enabled: false
-  duration: 10
-  requests: 10
+  enabled: false             #enable rate limiter?
+  duration: 10               #rate limiter duration to keep data
+  requests: 10               #number of requests in duration
 ```
 
 ## Custom configuration for apps
