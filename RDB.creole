@@ -169,7 +169,7 @@ type Author struct {
 }
 ```
 
-### Data Types and Relationships
+*** Data Types and Relationships ***
 
 Any primative types, time.Time, protobuf Timestamp, and sql.NullX can be loaded.
 These types are one-to-one mapped with your SQL columns
