@@ -101,3 +101,23 @@ ratelimit:
 ```
 
 ## Custom configuration for apps
+You may add custom configuration to the apps in to ways:
+Embed configuration in default app config:
+```go
+
+type Custom struct {
+	Array []string `yaml:"array"`
+}
+
+cfg := Custom{}
+//load custom key from app config
+evo.ParseConfig("", "custom", &cfg)
+log.Print(cfg)
+```
+
+Read configuration from custom config file:
+```go
+//load custom key from custom file
+evo.ParseConfig("custom.yml", "custom", &cfg)
+log.Print(cfg)
+```
