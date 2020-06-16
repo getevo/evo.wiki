@@ -5,6 +5,7 @@ RDB or Readonly Database is a fast-multi database access data reader and binder,
 ** Note: RDB is not an ORM. RDB is used for api systems to make reusable raw queries and bind http request to query and cast result to struct **
 
 Example:
+
 1- Create connection and add to rdp pool for later use:
 
 ```go
