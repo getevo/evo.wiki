@@ -60,6 +60,7 @@ type Author struct {
         Username string `db:"author_username"`
 }
 
+//optional: use http parser to auto acquire params from http call 
 parser := &rdb.Parser{
 	Params: []rdb.Param{
                 // { parameter name , parameter source (URL,Get,Post,Header,Any) , validator based on https://github.com/go-playground/validator }
