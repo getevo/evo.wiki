@@ -1,10 +1,6 @@
 EVO inherit the ultimate power of [Fiber](https://github.com/gofiber/fiber) in background. So all the routing system is inherited from Fiber.
 
----
-description: >-
-  Routing refers to how an application's endpoints (URIs) respond to client
-  requests.
----
+**Routing** refers to how an application's endpoints (URIs) respond to client requests.
 
 ## Paths
 
@@ -33,9 +29,9 @@ evo.Get("/random.txt", func(request *evo.Request) {
 
 Route parameters are **named URL segments** that are used to capture the values specified at their position in the URL. The captured values can be retrieved using the [Params](https://fiber.wiki/context#params) function, with the name of the route parameter specified in the path as their respective keys.
 
-{% hint style="info" %}
+
 Name of the route parameter must be made up of **characters** \(`[A-Za-z0-9_]`\).
-{% endhint %}
+
 
 **Example of define routes with route parameters**
 
@@ -55,9 +51,9 @@ app.Get("/user/:name?", func(request *evo.Request) {
 })
 ```
 
-{% hint style="info" %}
+
  Since the hyphen \(`-`\) and the dot \(`.`\) are interpreted literally, they can be used along with route parameters for useful purposes.
-{% endhint %}
+
 
 ```go
 // http://localhost:3000/plantae/prunus.persica
